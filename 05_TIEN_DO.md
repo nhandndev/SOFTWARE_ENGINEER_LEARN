@@ -67,7 +67,7 @@
 | M3-2 · Security Core | 🔵 Chưa bắt đầu | — | — | Đã có đề + lesson |
 | M3-3 · JWT | 🔵 Chưa bắt đầu | — | — | Đã có đề + lesson |
 | M3-4 · OAuth2 / OIDC | 🔵 Chưa bắt đầu | — | — | Đã có đề + lesson |
-| M3-5 · OpenAPI & Client | 🔵 Chưa bắt đầu | — | — | Đã có đề + lesson |
+| M3-5 · OpenAPI & Client | 🟢 Đạt phần học (4/4 lesson; bài kiểm tra đã làm qua ChatGPT web theo xác nhận; điểm không lưu tại repo; deliverable chưa làm) | — (đã làm ngoài repo) | 2026-11-29 | Đã có đề + lesson |
 | M4-1 · Docker | 🔵 Chưa bắt đầu | — | — | Đã có đề + lesson |
 | M4-2 · GitHub Actions CI | 🔵 Chưa bắt đầu | — | — | Đã có đề + lesson |
 | M4-3 · TDD & Coverage | 🔵 Chưa bắt đầu | — | — | Đã có đề + lesson |(=))))
@@ -107,6 +107,7 @@
 
 ## Nhật ký học (mới nhất lên đầu)
 
+- 2026-11-29 · M3-5 · Người học xác nhận đã hoàn thành đủ 4/4 lesson và làm bài kiểm tra qua LLM trong ChatGPT web; không yêu cầu project exercise theo hướng học hiện tại. Đánh dấu đạt phần học; điểm/bài làm không có trong repo nên không ghi số điểm hoặc tạo snapshot chấm tại đây. Deliverable shopcore chưa xác nhận, không xem là đã hoàn thành.
 - 2026-11-21 · M3-1 Lesson03 · Câu4 bổ sung đủ5/5, tổng36,5/40=91,25%, đạtLesson03; các câu khác giữđiểm. Cả3lesson≥85% (L01:85,625;L02:100;L03:91,25), chốtđạt phầnkiếnthức theo hướnghọc hiện hành; chưa xácnhận project/deliverable, giữ cácđiểmyếu đểôn. Lưu snapshot bàiđủ/nhậnxéttrước và tổngkếtmodule; tickProblemDetail/HATEOASphầnkiếnthức, khôngtickidempotencycònthiếu hoặc giảđịnhcapstoneđãxong.
 
 - 2026-11-21 · M3-1 Lesson03 TU_DUY_RONG · Chấm lại phầnđãlàm lần2:31,5/35=90%; câu6 đãđủ5/5 (tăng3), câu7 đãđủ5/5 (tăng2,5), câu1/2/3/5/8 chưađổi giữđiểm. Câu4 trống chưa chấm, chưa chốtLesson03/module; lưu archive bài/nhậnxét trước, khôngtickchecklist hoặc xác nhận deliverable.

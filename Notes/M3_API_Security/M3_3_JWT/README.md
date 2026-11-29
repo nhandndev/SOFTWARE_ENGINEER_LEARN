@@ -1,5 +1,13 @@
 # M3-3 · JWT
 
+## Bắt đầu ở đây — lộ trình lý thuyết hiện hành
+
+Theo yêu cầu ngày 2026-11-23, đọc [JWT — hiểu bản chất, 4 lesson](LY_THUYET_HIEU_BAN_CHAT.md): **cấu trúc/kiểm chứng → login/Bearer → refresh/logout → quyền và ranh giới tin cậy**. Không yêu cầu code, JUnit hay bài kiểm tra.
+
+Đọc theo [thứ tự ba module](../README_LY_THUYET_SECURITY_JWT_OIDC.md). Bộ đề/bài giải bên dưới là tài liệu cũ tùy chọn, không phải yêu cầu của lộ trình đọc hiện tại. Việc soạn tài liệu không đổi trạng thái hoặc điểm module.
+
+## Bộ tài liệu chi tiết và đề cũ — tra cứu tùy chọn
+
 [Ghi chú tích hợp API/Security/lỗi giữa các module](../README_TICH_HOP_CONTRACT.md).
 
 > Soạn sẵn theo yêu cầu. Không đổi tiến độ, không thêm Security vào POM, không triển khai thay bạn trong shopcore.

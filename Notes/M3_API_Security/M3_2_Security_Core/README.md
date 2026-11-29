@@ -1,8 +1,16 @@
 # M3-2 — Spring Security Core
 
+## Bắt đầu ở đây — lộ trình lý thuyết hiện hành
+
+Theo yêu cầu ngày 2026-11-23, đọc [Security Core — hiểu bản chất, 4 lesson](LY_THUYET_HIEU_BAN_CHAT.md): **luồng request → User/Role và mật khẩu → luật truy cập/lỗi → session, CSRF, CORS**. Bản này giải thích bằng lời và sơ đồ; không yêu cầu code hay làm bài kiểm tra.
+
+Đọc theo [thứ tự ba module](../README_LY_THUYET_SECURITY_JWT_OIDC.md). Các đề và tiêu chí thực hành bên dưới thuộc bộ tài liệu cũ để tra cứu khi cần, không phải yêu cầu của lộ trình đọc hiện tại. Trạng thái/điểm vẫn theo `05_TIEN_DO.md`.
+
+## Bộ tài liệu chi tiết và đề cũ — tra cứu tùy chọn
+
 [Ghi chú tích hợp API/Security/lỗi giữa các module](../README_TICH_HOP_CONTRACT.md).
 
-> Tài liệu soạn sẵn theo yêu cầu; module vẫn **chưa bắt đầu**, không đổi con trỏ M2-2 hoặc coi các module trước đã đạt. Bài học có ví dụ code nhưng chưa sửa/chạy auth trong shopcore.
+> Tài liệu soạn sẵn theo yêu cầu; không đổi tiến độ hiện tại hoặc coi các module trước đã đạt. Bộ bài chi tiết có ví dụ code nhưng chưa sửa/chạy auth trong shopcore.
 
 Bạn đã hiểu MVC/exception; ở đây thêm **cổng bảo vệ trước MVC**. Mục tiêu là biết request nào vào Controller, ai xác thực mật khẩu, ai kiểm quyền và vì sao có lúc403 dù mật khẩu đúng.
 
@@ -21,9 +29,9 @@ Bạn được tra tên API/imports. Phải hiểu ranh giới: credentials khá
 
 ## Phiên bản và điều kiện ví dụ
 
-Roadmap gọi “Spring Security6 Core”; source shopcore hiện dùng **Boot4.1.1, Java21**, tài liệu Security hiện tại7.1.1. Bài giữ concept Core và bean/lambda DSL tương ứng, không dùng WebSecurityConfigurerAdapter. Không pin Security6 thủ công vào Boot4; để BOM Boot quản lý khi thực hành.
+Roadmap gọi “Spring Security6 Core”; source shopcore hiện dùng **Boot4.1.1, Java21**. Bài giữ concept Core và bean/lambda DSL hiện đại, không dùng WebSecurityConfigurerAdapter. Không pin Security6 thủ công vào Boot4; để BOM Boot quản lý khi thực hành và đọc tài liệu đúng phiên bản đang dùng.
 
-POM hiện chưa có Security/JPA/PostgreSQL. Bài chỉ mô tả dependency cần thêm khi thực hành, không tự cài. Ví dụ auth dùng **HTTP Basic để nhìn flow**, không JWT, không endpoint login/register hoàn chỉnh; production dùng HTTPS. Browser Basic có thể tự gửi credentials nên không tự an toàn CSRF dù stateless. Lesson03 giữ CSRF bật; bài04 giải thích quyết định khi nào được đổi.
+Đối chiếu POM ngày 2026-11-23: shopcore đã có JPA/Flyway/PostgreSQL, chưa có Security. Tài liệu không tự cài thêm dependency. Ví dụ auth trong bộ cũ dùng **HTTP Basic để nhìn flow**, không JWT, không endpoint login/register hoàn chỉnh; production dùng HTTPS. Browser Basic có thể tự gửi credentials nên không tự an toàn CSRF dù stateless. Lesson03 giữ CSRF bật; bài04 giải thích quyết định khi nào được đổi.
 
 DTO là class theo style bạn quen; User entity không trả trực tiếp, không đưa passwordHash ra API. Model/LLM/API key quản lý sau này vẫn cần kiểm ai được gọi và ai có quyền dùng tài nguyên; JWT/OAuth2 là module sau, không nhồi vào Core.
 

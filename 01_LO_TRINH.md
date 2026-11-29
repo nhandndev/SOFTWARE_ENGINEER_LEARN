@@ -715,16 +715,16 @@
 ---
 
 ## Module 3-5 · External API Client & OpenAPI 3
-**Trạng thái:** 🔵 Chưa bắt đầu
+**Trạng thái:** 🟢 Đạt phần học theo xác nhận người học (4/4 lesson và bài kiểm tra đã làm qua ChatGPT web; điểm không lưu trong repo; deliverable chưa thực hiện)
 **Thời gian ước tính:** 14h (4 buổi x 3.5h)
 **Mục tiêu:** Gọi 1 external API có error handling; expose Swagger UI + export `openapi.json`.
 
 ### Checklist kiến thức
-- [ ] WebClient hoặc OpenFeign — chọn 1 và giải thích
-- [ ] Timeout, retry, error mapping
-- [ ] springdoc-openapi / OpenAPI 3 annotations
-- [ ] Swagger UI + export `openapi.json`
-- [ ] Document security scheme (Bearer JWT)
+- [x] WebClient hoặc OpenFeign — chọn 1 và giải thích
+- [x] Timeout, retry, error mapping
+- [x] springdoc-openapi / OpenAPI 3 annotations
+- [x] Swagger UI + export `openapi.json`
+- [x] Document security scheme (Bearer JWT)
 
 ### Phần bỏ qua giai đoạn này
 - Contract-first codegen phức tạp — annotation-first đủ cho shopcore
@@ -736,12 +736,12 @@
 | Official | https://springdoc.org/ | ⭐ Đọc trước |
 | Baeldung | https://www.baeldung.com/spring-rest-openapi-documentation | Đọc song song |
 
-### Deliverable (phải code vào `shopcore`, không phải đọc xong)
+### Deliverable (chưa thực hiện; không chặn trạng thái đạt phần học theo hướng hiện tại)
 - WebClient/OpenFeign gọi 1 external API có error handling + Swagger UI + export `openapi.json`
 
-### Tiêu chí xong
-- Điểm kiểm tra module ≥ 85%
-- Deliverable đã được merge vào capstone project
+### Tiêu chí xong phần học
+- 4/4 lesson và bài kiểm tra hoàn tất; người học xác nhận đạt qua ChatGPT web (điểm không đồng bộ vào repo)
+- Trạng thái này xác nhận phần kiến thức; không xác nhận deliverable đã code/merge vào `shopcore`
 
 ### Liên kết kiểm tra
 → Dùng `02_PROMPT_TAO_DE.md`, topic = M3-5-openapi-client

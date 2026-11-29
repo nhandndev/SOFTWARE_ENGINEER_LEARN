@@ -1,5 +1,15 @@
 # M3-4 · OAuth2 / OIDC và Google Login
 
+## Bắt đầu ở đây — lộ trình lý thuyết hiện hành
+
+**Theo yêu cầu mới nhất:** bạn đã từng làm Security/JWT và tích hợp OAuth2, nên đọc một bài [OAuth2 và OIDC — tổng hợp đầy đủ theo luồng](README_OAUTH2_OIDC_TONG_HOP.md) là đủ cho phần lý thuyết cần bổ sung. Bài giải thích OAuth2/OIDC, vai trò, loại token, HTTP/code flow, state/nonce/PKCE, Spring và mapping user. Không kèm bài tập hay đề mới; không cần đọc lại cả Security/JWT.
+
+Bản [OAuth2/OIDC chia 3 lesson](LY_THUYET_HIEU_BAN_CHAT.md) vẫn được giữ nếu bạn muốn chia nhỏ thời gian đọc; không phải bộ bài bổ sung bắt buộc sau bài tổng hợp.
+
+Đọc theo [thứ tự ba module](../README_LY_THUYET_SECURITY_JWT_OIDC.md). Các đề và yêu cầu thực hành bên dưới thuộc tài liệu cũ để tham khảo; không phải yêu cầu của lộ trình đọc này. Không tự ghi nhận đã tích hợp Google hoặc pass module.
+
+## Bộ tài liệu chi tiết và đề cũ — tra cứu tùy chọn
+
 [Ghi chú tích hợp API/Security/lỗi giữa các module](../README_TICH_HOP_CONTRACT.md).
 
 > Bộ tài liệu chuẩn bị sẵn; module vẫn chưa bắt đầu. Không tạo app mới, không thay code shopcore hoặc đánh dấu đã tích hợp Google.

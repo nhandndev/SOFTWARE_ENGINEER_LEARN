@@ -2,6 +2,8 @@
 
 Tài liệu chuẩn bị sẵn, không đồng nghĩa đã mở hoặc đạt module. Con trỏ học vẫn theo `05_TIEN_DO.md`.
 
+**Lựa chọn hiện hành cho M3-2 → M3-4:** [Bộ lý thuyết Security Core, JWT, OAuth2/OIDC](README_LY_THUYET_SECURITY_JWT_OIDC.md), chia 4 + 4 + 3 lesson, không kèm bài tập mới theo yêu cầu ngày 2026-11-23.
+
 - [M3-1: REST API best practices](M3_1_REST_Best_Practices/README.md): chuẩn hóa hợp đồng, không học lại cách viết Controller từ đầu.
 - [M3-2: Security Core](M3_2_Security_Core/README.md): filter chain, xác thực/phân quyền, User/Role/BCrypt, CSRF/CORS; bốn lesson có đề và bài giải.
 
