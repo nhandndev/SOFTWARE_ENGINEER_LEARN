@@ -1,5 +1,7 @@
 # Quy tắc chấm M4-1
 
+Theo cách học hiện tại, đề dùng tình huống để kiểm hiểu nguyên nhân, luồng và trade-off; trả lời bằng lời/pseudocode, không cần tự làm project hoặc thuộc lệnh Docker. Đạt đề chỉ xác nhận kiến thức, không xác nhận deliverable đã chạy.
+
 1. Mỗi bài 8 câu × 5đ = 40đ; quy đổi: điểm / 40 × 100, đạt từ 34/40. Không làm tròn để pass. Ngưỡng chung ≥85 đạt, 55–84 ôn, <55 học lại.
 2. Tính đúng ý/nguyên nhân/cách kiểm; không trừ lỗi gõ hoặc quên flag khi giải thích tương đương. Được tra docs, không phải thi thuộc Docker CLI.
 3. Không cho điểm ý chưa viết chỉ vì “đã dùng Docker”. Ghi rõ từng câu được gì, thiếu gì và cách sửa.

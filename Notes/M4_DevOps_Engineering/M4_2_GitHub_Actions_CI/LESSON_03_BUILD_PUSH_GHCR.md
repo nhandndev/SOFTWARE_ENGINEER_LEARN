@@ -59,7 +59,7 @@ jobs:
       run:
         working-directory: shopcore
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-java@v6
@@ -74,7 +74,7 @@ jobs:
         run: bash ./mvnw -B -ntp verify -DfailIfNoTests=true
       - name: Keep test reports
         if: ${{ always() }}
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: test-reports-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
@@ -92,7 +92,7 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Choose image name

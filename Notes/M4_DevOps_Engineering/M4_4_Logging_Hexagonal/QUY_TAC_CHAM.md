@@ -1,5 +1,7 @@
 # Quy tắc chấm M4-4
 
+Theo cách học hiện tại, tập trung hiểu luồng log/request context và hướng phụ thuộc giữa domain, port, adapter; không yêu cầu refactor shopcore hoặc viết logging stack để đạt phần lý thuyết. Chỉ ghi deliverable hoàn thành khi có bằng chứng code/run riêng.
+
 ## Điểm và cách hiểu
 
 Mỗi đề PHONG_VAN theo lesson8×5=40đ. Quy đổi=điểm thô/40×100; từ34/40 đạt phần kiến thức lesson. Đây không tự động là trạng thái module hay deliverable. Không lấy việc đọc/chạy fixture của AI để cho người học pass.

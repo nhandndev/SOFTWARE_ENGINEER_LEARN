@@ -1,5 +1,12 @@
 # Kiểm chất lượng M4-3
 
+## Rà soát độ mới · 2026-12-01
+
+- M4-3 vẫn khớp roadmap: bốn lesson lần lượt dạy TDD, tầng test, JaCoCo/threshold, và CI gate/test hữu ích. Bộ 4 đề cùng 4 đáp án/rubric đã có sẵn; không tạo bản trùng.
+- Đồng bộ ví dụ CI ở Lesson 04 với M4-2 hiện hành: `actions/checkout@v7`, `actions/upload-artifact@v7`, `actions/setup-java@v6`. Đây là major tags để đọc, không phải pin bất biến.
+- Giữ JaCoCo `0.8.13` trong POM fragment vì fixture QA được xác minh với đúng phiên bản đó; upstream release hiện hành là `0.8.16`. Không đổi dependency đã kiểm chứng rồi tuyên bố fixture mới đã chạy.
+- Lượt rà này kiểm `git diff --check` và local Markdown links; `actionlint` không có sẵn nên không lint lại YAML. Không chạy Maven/fixture tests trong lượt này; bằng chứng runtime trong phần Verification bên dưới thuộc lượt QA ngày 2026-10-07.
+
 Ngày soạn/kiểm: 2026-10-07. Phạm vi:4 lesson,4 đề PHONG_VAN,4 đáp án,32 câu. Đây là kiểm tài liệu, không chấm học viên.
 
 ## Task01: TDD

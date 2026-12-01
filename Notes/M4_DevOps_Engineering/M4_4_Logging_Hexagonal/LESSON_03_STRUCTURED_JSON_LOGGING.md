@@ -9,26 +9,28 @@
 - [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html): dữ liệu không nên ghi, quyền truy cập và kiểm log injection.
 - Video: tìm `Spring Boot structured logging logstash MDC`, `Spring Boot structured logging 3.4`. Video3.4 giúp hiểu nguồn gốc tính năng; đối chiếu dependency/config với Boot4.1.1 của project, không downgrade project theo video.
 
-## 1. JSON log khác JSON response
+## 1. Đọc một event thay vì dò một dòng chữ
 
-Response JSON đi ra client. JSON log đi ra console/file/collector để vận hành tìm kiếm. Cùng dạng JSON không có nghĩa cùng nội dung hoặc cùng nơi nhận.
-
-```text
-Controller trả DTO → HTTP message converter → client.
-Code gọi logger → Logback encoder → log output.
-```
-
-Không dùng ApiResponse để bọc từng log. Không trả log nội bộ trong HTTP body. RequestId là cầu nối tra cứu, không làm hai luồng trở thành một.
-
-## 2. Text có được không?
-
-Text dễ nhìn bằng mắt, nhưng tìm chuỗi `500` có thể trúng giá500, productId500, hoặc status500. Structured log có field rõ để lọc theo tên và kiểu dữ liệu. Nó vẫn cần collector/index/query phù hợp nếu muốn tìm kiếm tập trung.
+Khi báo giá phí giao hàng bị timeout, thông tin cần tìm thường là loại lỗi, request nào và mất bao lâu. Viết mỗi thông tin thành một field giúp công cụ lọc chính xác. Dưới đây là event minh họa, các field mặc định sẽ tùy format bạn cấu hình.
 
 ```json
-{"level":"INFO","message":"product_created","requestId":"demo_A","productId":10}
+{"level":"ERROR","message":"price_lookup_failed","requestId":"demo_A","productId":10,"durationMs":250,"reason":"timeout"}
 ```
 
-Đây là hình minh họa tối giản, không phải cam kết mọi format đều có đúng field ấy. ECS và Logstash khác schema. Chọn một format rồi đọc output thật trước khi viết query/dashboard.
+- `requestId` đến từ **MDC**, vì nó được dùng qua nhiều event trong một request.
+- `productId`, `durationMs` và `reason` là **dữ liệu của event**. Chọn field và kiểu dữ liệu rõ ràng. Ví dụ `durationMs` là số để so sánh được với 200.
+- `message` mô tả event bằng tên ổn định. Bạn có thể lọc đúng `price_lookup_failed`, rồi dùng `requestId` để xem các event trước đó.
+
+## 2. Theo dữ liệu đến đúng đích
+
+```text
+Controller trả DTO → HTTP message converter → client
+Code gọi logger → event + MDC → encoder → console hoặc file
+```
+
+Trong module này Spring Boot cấu hình format cho log đầu ra. Nếu muốn lọc trên nhiều instance, cần thêm hạ tầng thu thập và lập chỉ mục. Việc bật format Logstash quy định cách xuất JSON. Collector và nơi lưu trữ được cấu hình riêng. [Spring Boot Structured Logging](https://docs.spring.io/spring-boot/reference/features/logging.html).
+
+Thử đọc từ dưới lên khi output chưa đúng. Nếu tất cả dòng vẫn là text, xem active profile, đích console/file và cấu hình encoder. Nếu JSON đã đúng nhưng chỉ thiếu `requestId`, xem filter, thứ tự chạy và thread. Nếu thời gian thành chuỗi, xem kiểu dữ liệu khi thêm field vào event. Dùng encoder để xử lý ký tự đặc biệt, và chọn rõ field nào được phép ghi.
 
 ## 3. Cấu hình tối thiểu của Boot hiện tại
 

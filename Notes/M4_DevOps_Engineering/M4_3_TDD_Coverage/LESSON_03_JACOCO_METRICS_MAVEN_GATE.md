@@ -2,6 +2,23 @@
 
 > Mục tiêu: giải thích được “70% của cái gì”, đọc report mà không nhầm với chất lượng assertion, và hiểu agent → execution data → report/check trong Maven.
 
+## Đọc số coverage và tìm chỗ còn thiếu bằng chứng
+
+Hai test dưới và trên ngưỡng có thể chạy cả hai nhánh của phép so sánh. Nếu case “trên ngưỡng” dùng 600.000đ, cả `>=` và `>` vẫn cho kết quả miễn phí. Bug ở **đúng 500.000đ** sẽ lọt dù đã đi qua cả hai nhánh. Coverage cho bạn biết code nào được thực thi. Assertion và dữ liệu biên quyết định lỗi nào bị phát hiện.
+
+| Report giả định | Đọc thế nào | Quyết định |
+|---|---|---|
+| LINE của module 72/100 | 72% dòng được tính là đã chạy | Đạt ngưỡng LINE 70% của ví dụ |
+| BRANCH 5/10 | 50% nhánh được chạy | Mở các điều kiện còn vàng/đỏ để chọn case |
+| Module 72%, Service 0% | Tổng module đạt dù riêng Service chưa được chạm tới | Ưu tiên kiểm các rule quan trọng của Service |
+| Thiếu `jacoco.exec` | Chưa có dữ liệu để kết luận ratio của run | Kiểm agent, rồi thêm kiểm thiếu file trong CI |
+
+Đọc **metric + phạm vi + ngưỡng** cùng nhau. M4-3 chọn `LINE / COVEREDRATIO / BUNDLE / 0.70`. Đó là line coverage gộp của một Maven module. Với thông tin dòng có trong class file, JaCoCo tính một dòng đã được thực thi khi có ít nhất một instruction trên dòng chạy. Một dòng điều kiện có thể được tính vào LINE trong khi BRANCH mới đi qua một phía. [JaCoCo Coverage Counters](https://www.jacoco.org/jacoco/trunk/doc/counters.html).
+
+**Lần theo dữ liệu khi chạy Maven.** `prepare-agent` chuẩn bị tham số để JVM chạy test nạp agent. JVM thực thi test rồi sinh dữ liệu `jacoco.exec`. Goal `report` đọc dữ liệu và class files để tạo HTML/XML. Goal `check` áp ngưỡng từ POM và có thể làm build fail. Nếu cấu hình JVM test ghi đè `argLine` và làm mất tham số agent, tests có thể xanh còn report/check bị bỏ qua vì thiếu dữ liệu. Xem cấu hình test JVM và dùng output của cùng một lần `clean verify` để tránh đọc file cũ. [JaCoCo Check Goal](https://www.jacoco.org/jacoco/trunk/doc/check-mojo.html).
+
+Giữ POM mẫu bên dưới để tra khi cần. Khi đọc lần đầu, hãy tìm ba đoạn tương ứng với **đo**, **hiển thị** và **chặn** rồi mới nhìn tên các goal.
+
 ## Tài liệu / video liên quan
 
 - [Coverage counters](https://www.jacoco.org/jacoco/trunk/doc/counters.html): line, branch, instruction; exception handling không được tính như branch if/switch.
@@ -68,7 +85,7 @@ Agent đi vào JVM chạy test, ghi dấu phần production code thực thi. exe
 
 ## 4. POM mẫu để đọc và ghép, không ghi đè POM của bạn
 
-Giữ parent/dependencies/plugins Boot đang có. Đây là fragment thêm/merge vào **properties và build/plugins đã tồn tại**; không thêm hai build hay hai cấu hình Surefire trùng nhau. Chọn JaCoCo0.8.13 ổn định hỗ trợ Java21; không gọi đây là release mới nhất. Boot BOM quản lý JUnit/test dependencies; plugin JaCoCo được pin riêng để dễ tái hiện.
+Giữ parent/dependencies/plugins Boot đang có. Đây là fragment thêm/merge vào **properties và build/plugins đã tồn tại**; không thêm hai build hay hai cấu hình Surefire trùng nhau. Chọn JaCoCo0.8.13 ổn định hỗ trợ Java21 vì đây là phiên bản fixture QA đã kiểm chứng; không gọi đây là release mới nhất. Tại lần rà 2026-12-01, upstream đã phát hành [0.8.16](https://github.com/jacoco/jacoco/releases/tag/v0.8.16). Boot BOM quản lý JUnit/test dependencies; plugin JaCoCo được pin riêng để ví dụ có thể tái hiện. Khi áp dụng vào project thật, kiểm tương thích và nâng phiên bản có chủ đích.
 
 ```xml
 <properties>

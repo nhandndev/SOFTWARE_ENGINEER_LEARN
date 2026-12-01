@@ -2,6 +2,24 @@
 
 > Mục tiêu: không dùng Spring context/DB cho mọi phép tính; cũng không dùng mock rồi kết luận HTTP, SQL và transaction đều đúng.
 
+## Chọn tầng test từ lỗi bạn muốn bắt
+
+Policy Lesson 01 nhận subtotal. Nay shopcore nhận `productId` và `quantity`, đọc giá rồi tính subtotal. Với giá **250.000đ** và số lượng **2**, Service phải đưa **500.000đ** vào policy để trả phí **0đ**. Nếu quên nhân số lượng, kết quả nhảy thành **30.000đ**. Chọn tầng theo câu hỏi cần trả lời.
+
+| Điều cần chứng minh | Chọn phép kiểm | Phần chạy thật |
+|---|---|---|
+| Service nhân đúng số lượng | Unit test Service, giả lập nguồn giá 250.000đ | Service và policy |
+| Query string `quantity=abc` bị từ chối | MVC slice với Service mock | Binding MVC và cấu hình xử lý lỗi được nạp |
+| `quantity=0` trả lỗi theo hợp đồng | Unit test để kiểm rule Service, MVC slice để kiểm ánh xạ lỗi HTTP nếu rule nằm ở Service | Mỗi test kiểm một phần của đường đi |
+| Database thật áp unique constraint hoặc query trả đúng | Repository test dùng PostgreSQL thử nghiệm và đúng schema | Repository, JPA và database thử nghiệm |
+| Request HTTP nối đúng các tầng tới DB | Integration test gọi server với config thử nghiệm | Các thành phần thực sự có mặt trong test |
+
+**Trace lỗi theo thứ tự.** Với `abc`, Spring có thể fail khi chuyển query param sang số, trước khi Service được gọi. Với `0`, chuyển kiểu thành công, rồi validation hoặc rule nghiệp vụ từ chối tùy bạn đặt rule ở đâu. Hai request có thể cùng trả 400, nhưng bạn nên biết lớp nào từ chối và kiểm JSON lỗi đúng contract.
+
+**Nhìn vào đường gọi trước khi kết luận.** Khi mock nguồn giá trả 250.000đ, số đó là dữ liệu test chuẩn bị. Assertion phí 0đ kiểm quy tắc tính trong Service và policy. Muốn biết SQL đọc đúng giá, cần riêng một test chạy adapter/DB thật. Tương tự, nếu MVC test mock Service trả sẵn phí 0đ thì status và response JSON có thể đúng dù phép nhân trong Service thật đang sai.
+
+**Với JPA, chọn thời điểm quan sát đúng.** `flush` đẩy thay đổi xuống DB, `clear` bỏ entity khỏi persistence context để lần đọc tiếp theo có thể kiểm dữ liệu qua query. Ràng buộc hoãn tới commit cần kiểm tại commit. Khi gọi HTTP qua server chạy cổng thật, server có transaction riêng với test client, nên rollback của client không tự dọn dữ liệu đã commit bên server. [Spring Boot Testing](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html).
+
 ## Tài liệu / video liên quan
 
 - [Boot testing applications](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html): đọc WebMvcTest, DataJpaTest, SpringBootTest.

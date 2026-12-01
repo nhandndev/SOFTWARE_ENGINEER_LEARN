@@ -751,7 +751,7 @@
 # Chặng 4 — DevOps & Engineering (58h / 3.5 tuần)
 
 ## Module 4-1 · Docker & docker-compose
-**Trạng thái:** 🔵 Chưa bắt đầu
+**Trạng thái:** 🟡 Đang học (Lab 01: image/container lifecycle hoàn thành; các mục còn lại chưa xác nhận)
 **Thời gian ước tính:** 16h (4 buổi x 4h)
 **Mục tiêu:** Chạy shopcore + PostgreSQL + Redis bằng một lệnh docker-compose.
 

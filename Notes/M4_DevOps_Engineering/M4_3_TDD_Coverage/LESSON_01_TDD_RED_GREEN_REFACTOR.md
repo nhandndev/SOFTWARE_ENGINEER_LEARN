@@ -2,6 +2,25 @@
 
 > Mục tiêu: nhìn một rule nhỏ và tự kể được vì sao test đỏ, sửa gì để xanh, refactor gì mà không đổi kết quả. Không cần học thuộc framework.
 
+## TDD qua một lỗi tính phí ngay sát ngưỡng
+
+Bạn nhận ticket miễn phí giao hàng từ **500.000đ**. Code cũ luôn trả **30.000đ**. Hãy tưởng tượng bạn chạy cùng một test trước và sau khi sửa, giống hệt cách bạn sẽ đọc hai kết quả trong CI.
+
+| Lần chạy | Dữ liệu | Kỳ vọng của khách | Code trả về | Bạn học được gì |
+|---|---:|---:|---:|---|
+| Red | 500.000đ | 0đ | 30.000đ | Assertion bắt đúng hành vi đang sai |
+| Green | 500.000đ | 0đ | 0đ | Code đáp ứng tình huống vừa viết |
+| Kiểm hồi quy | 499.999đ | 30.000đ | 30.000đ | Bản sửa vẫn tính phí dưới ngưỡng |
+| Sau refactor | 499.999đ và 500.000đ | 30.000đ và 0đ | 30.000đ và 0đ | Đổi cách tổ chức code vẫn giữ kết quả |
+
+**Đọc một test theo ba câu hỏi.** Bạn chuẩn bị input gì? Bạn gọi code nào? Bạn so kết quả với điều gì trong yêu cầu? Với test 500.000đ, expected là 0đ vì ticket quy định vậy. Nếu test chỉ dùng `assertNotNull(fee)` thì cả hai kết quả 0đ và 30.000đ đều xanh. Nếu test tự tính expected bằng đúng biểu thức so sánh trong production, hai nơi có thể cùng dùng sai dấu `>`.
+
+**Tách lỗi build khỏi lỗi mà test bắt được.** Thiếu JDK hoặc sai import khiến Maven dừng trước khi kiểm số tiền. Khi thấy assertion trả 30.000đ trong khi mong 0đ, bạn đã có bằng chứng trực tiếp về hành vi của policy.
+
+**Mở rộng theo từng rủi ro.** Dùng 499.999đ, 500.000đ và 500.001đ để khóa hai phía của ngưỡng. Kiểm `null` và số âm theo contract riêng. Với `BigDecimal`, giá trị tiền 0 và 0.00 có thể khác scale, nên chọn cách assert theo contract giá trị số. Khi đã xanh, tách hằng số để dễ đọc là refactor. Đổi ngưỡng thành 600.000đ là thay yêu cầu và cần test diễn tả yêu cầu mới.
+
+Đọc code phía dưới theo đúng thứ tự **test đầu → stub của Red → policy đã sửa → suite đầy đủ**. Bạn có thể dự đoán từng kết quả bằng lời trước khi đọc tiếp.
+
 ## Tài liệu / video liên quan
 
 - [JUnit User Guide](https://docs.junit.org/current/user-guide/): tìm Writing Tests, Assertions, Parameterized Tests. Theo BOM project, không thay dependency chỉ vì guide mới hơn.

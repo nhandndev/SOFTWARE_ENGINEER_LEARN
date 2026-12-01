@@ -106,7 +106,7 @@ jobs:
       run:
         working-directory: shopcore
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-java@v6
@@ -121,7 +121,7 @@ jobs:
         run: bash ./mvnw -B -ntp verify -DfailIfNoTests=true
       - name: Keep test reports
         if: ${{ always() }}
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: test-reports-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
@@ -155,7 +155,7 @@ Tự dự đoán: sửa Java, cache hit, một assertion fail → vẫn compile/
 - [GitHub Maven tutorial](https://docs.github.com/en/actions/tutorials/build-and-test-code/java-with-maven): chạy build trên runner.
 - [Setup Java v6](https://github.com/actions/setup-java/tree/v6): cache và cache-dependency-path.
 - [Dependency caching](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching): scope và cache không dùng cho secrets.
-- [Upload artifact v6](https://github.com/actions/upload-artifact/tree/v6): path, retention, if-no-files-found.
+- [Upload artifact v7](https://github.com/actions/upload-artifact/tree/v7): path, retention, if-no-files-found.
 - Video tìm: `GitHub Actions Maven verify cache surefire test reports failure`. Từ khóa tìm, chưa xác minh video cụ thể.
 
 [Làm đề lesson 2](../../../Exams/de-kiem-tra/M4-2-ci__2026-10-07__lesson2-lan1.md).

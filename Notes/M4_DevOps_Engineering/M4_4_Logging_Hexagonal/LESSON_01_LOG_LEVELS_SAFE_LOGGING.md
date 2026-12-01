@@ -8,16 +8,20 @@
 - [Logback Architecture](https://logback.qos.ch/manual/architecture.html): logger, appender, layout và effective level.
 - Video: tìm `SLF4J Logback logger appender levels Java`, `Spring Boot safe logging sensitive data`. Đây là từ khóa tìm kiếm, không phải video đã xác minh.
 
-## 1. Từ trải nghiệm code của bạn
+## 1. Bạn nhận 500, bạn cần thấy gì trong log?
 
-Bạn gọi `POST /products`, nhận500. `ApiResponse` chỉ nói lỗi chung. Cần biết request nào, feature nào, xảy ra lúc nào và exception nào để điều tra. Log phục vụ người vận hành; response phục vụ client. Hai hợp đồng khác nhau.
+Giả sử `GET /api/shipping-quote?productId=10&quantity=2` trả 500 vì adapter đọc giá gặp timeout. Client nhận thông báo an toàn và mã tra cứu nếu ứng dụng đã thiết lập. Người trực hệ thống dùng mã đó để tìm event có thời điểm, tên thao tác, kết quả và nguyên nhân kỹ thuật.
 
-```text
-Response: status500 + thông báo an toàn + requestId.
-Log nội bộ: thời điểm + mức + logger + event + requestId + chi tiết đã kiểm soát.
-```
+| Tình huống | Dữ liệu hữu ích | Mức log gợi ý |
+|---|---|---|
+| Tính phí xong, cần ghi nhận kết quả vận hành | Event, kết quả, thời lượng | INFO nếu event đáng lưu |
+| Cần xem vì sao phép tính chọn nhánh miễn phí | Nhánh được chọn, thông tin đầu vào đã chọn lọc | DEBUG |
+| Nguồn giá chậm, có fallback phù hợp và request vẫn phục vụ được | Nguồn lỗi, fallback, thời lượng | WARN nếu cần theo dõi |
+| Adapter timeout và use case thất bại | Event thất bại, requestId, exception đã kiểm soát dữ liệu nhạy cảm | ERROR tại ranh giới chịu trách nhiệm báo lỗi |
 
-Không trả stack trace cho client. Cũng không nghĩ “log nội bộ thì ghi password được”: log có thể bị gửi đến hệ thống khác và được nhiều người truy cập.
+Mức log dựa vào tác động và khả năng xử lý. Product thiếu theo một tình huống 404 dự kiến có thể chỉ cần một event ngắn theo policy của hệ thống. Nếu lỗi đi qua adapter, service và advice, hãy giữ nguyên nguyên nhân và chọn một ranh giới chịu trách nhiệm ghi stack trace. Ba stack trace cho cùng lỗi khiến việc đếm sự cố và lần luồng khó hơn.
+
+Đọc tiếp theo đường đi của một lời gọi `logger.error(...)`. Lời gọi tạo thông tin cho người vận hành. Việc trả status và body vẫn thuộc cơ chế xử lý lỗi HTTP.
 
 ## 2. Ai làm gì khi gọi logger?
 

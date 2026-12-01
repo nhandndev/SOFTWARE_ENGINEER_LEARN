@@ -8,19 +8,22 @@
 - [Spring: @Bean và @Configuration](https://docs.spring.io/spring-framework/reference/core/beans/java/basic-concepts.html): nối Java object thành bean.
 - Video: tìm `Alistair Cockburn hexagonal architecture ports adapters`, `Java hexagonal runtime flow dependency direction`. Phân biệt code mẫu tự chọn với quy định của framework.
 
-## 1. Từ3lớp quen thuộc đến câu hỏi mới
+## 1. Bắt đầu từ câu hỏi “Đổi nguồn giá thì sửa đâu?”
 
-Controller gọi Service gọi Repository vẫn có thể ổn. Nhưng nếu Service import `JpaRepository`, `ResponseEntity`, SDK provider và dữ liệu bảng trực tiếp thì nghiệp vụ bị gắn vào nhiều công nghệ. Đổi web thành job hoặc đổi DB có thể lan vào rule.
+Bạn đã quen `Controller → Service → Repository`. Bây giờ giả sử shopcore đang đọc giá từ một Map và tuần sau dùng PostgreSQL. Rule vẫn giữ nguyên, mỗi món giá 250.000đ, mua 2 món thì subtotal là 500.000đ và phí là 0đ. Nếu đổi nơi lưu giá mà phải sửa rule tính phí, hãy nhìn lại class nào đang trực tiếp phụ thuộc vào chi tiết lưu trữ.
 
-Hexagonal tập trung ranh giới **bên trong nghiệp vụ và bên ngoài công nghệ**. Không phải vẽ đúng sáu cạnh; không cần sáu layer hoặc sáu interface.
-
-| Package của skeleton | Trách nhiệm |
+| Chỗ đặt code | Vai trò trong feature báo phí |
 |---|---|
-| `domain` | Rule và khái niệm nghiệp vụ độc lập HTTP/DB |
-| `application` | Use case phối hợp rule và các port cần dùng |
-| `infrastructure` | Web, persistence/provider adapter, cấu hình wiring |
+| `infrastructure` phía HTTP | Đọc query params, gọi use case và chuyển kết quả hoặc lỗi thành HTTP |
+| `application` | Điều phối use case, định nghĩa hợp đồng cần đọc giá qua `ProductPricePort` |
+| `domain` | Tính phí dựa trên subtotal theo quy tắc kinh doanh |
+| `infrastructure` phía dữ liệu | Triển khai port bằng Map hoặc JPA và chuyển dữ liệu về hợp đồng của application |
 
-Tên package là lựa chọn của module. Kiến trúc được quyết định bởi **dependency**, không chỉ tên folder. Dự án có thể chia theo feature rồi mỗi feature có3package.
+**Lúc chạy**, use case gọi `ProductPricePort` và Java thực thi implementation được inject. **Trong source**, adapter import port để implement. Application dùng interface của chính nó, vì thế source của use case có thể giữ nguyên khi đổi adapter nếu hợp đồng dữ liệu còn nguyên. Đây là cách phân biệt **luồng gọi** và **chiều phụ thuộc**. [Hexagonal Architecture của Alistair Cockburn](https://alistair.cockburn.us/hexagonal-architecture).
+
+Một port trả `Optional<BigDecimal>` cho phép use case hiểu “có giá” hay “không tìm thấy”. Timeout là lỗi đọc dữ liệu, cần phân biệt với việc Product không tồn tại. HTTP adapter hoặc Advice ánh xạ các lỗi sang status theo hợp đồng API. Khi thay adapter, kiểm cả giá tìm thấy, id thiếu và lỗi đọc. Wiring của Spring chọn implementation cung cấp cho use case.
+
+Hãy đọc ví dụ bên dưới theo thứ tự **rule → port → use case → adapter → wiring → Controller**. Những package này là cách đặt tên cho feature mẫu. Quan hệ import và kiểu dữ liệu qua ranh giới cho thấy kiến trúc có giữ được sự độc lập hay không.
 
 ## 2. Feature minh họa thống nhất với M4-3
 

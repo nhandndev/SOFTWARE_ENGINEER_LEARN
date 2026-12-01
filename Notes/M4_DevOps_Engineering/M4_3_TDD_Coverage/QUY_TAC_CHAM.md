@@ -1,5 +1,7 @@
 # Quy tắc chấm M4-3
 
+Theo cách học hiện tại, kiểm xem người học hiểu test/coverage đang chứng minh gì và giới hạn ra sao; không yêu cầu viết lại test suite hoặc cấu hình JaCoCo/CI cho phần lý thuyết. Có thể đọc tình huống/pseudocode; không coi điểm đề là bằng chứng gate thật đã chạy.
+
 1. Mỗi đề8×5=40đ, normalize điểm/40×100. Đạt34/40; không làm tròn để pass.
 2. Chấm ý nghĩa đúng: given/action/result, nguyên nhân, phạm vi chứng minh và cách sửa. Nhớ tên API không thay lập luận; pseudocode chính xác được nhận.
 3. Đủ mọi vế đã hỏi mới5/5. Đúng output nhưng giải thích sai mock/transaction/gate mất điểm đúng tiêu chí, không trừ lặp lỗi ở tiêu chí không liên quan.

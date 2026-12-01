@@ -2,6 +2,8 @@
 
 > Soạn sẵn theo yêu cầu; không thay tiến độ, không tạo project mới và không sửa capstone thay bạn.
 
+**Cách học hiện tại:** M4-1 nên thực hành nhiều. Mỗi lesson có một lượt Docker local ngắn để quan sát trạng thái và đọc output; video overview chỉ bổ sung hình dung. Đây là mini-experiment, không bắt hoàn thành deliverable `shopcore` để xác nhận hiểu lý thuyết. Chỉ dùng tên resource riêng của bài và kiểm kỹ trước thao tác xóa dữ liệu. Bản đồ cả chặng: [Học M4 theo tư duy](../HOC_M4_THEO_TU_DUY.md).
+
 **Docker đóng gói môi trường chạy; không thay code, không tự biến app thiếu dependency thành app kết nối database.**
 
 | Bài | Nội dung | Đề | Đáp án và rubric |

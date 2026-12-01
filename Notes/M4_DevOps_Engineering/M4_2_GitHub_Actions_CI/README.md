@@ -2,7 +2,13 @@
 
 > Bộ bài soạn sẵn theo yêu cầu. Không đổi tiến độ, không tạo repo/project mới, không tự kích hoạt workflow hoặc publish image của bạn.
 
+**Cách học hiện tại:** xem overview ngắn để hình dung event → runner → jobs; học bốn lesson và làm đề tư duy. Không cần tự cấu hình/publish workflow để chốt phần hiểu lý thuyết. Bản đồ cả chặng: [Học M4 theo tư duy](../HOC_M4_THEO_TU_DUY.md).
+
 **CI không phải một dấu tích xanh trang trí. Nó là một chuỗi kiểm tra tự động cho một phiên bản code cụ thể, trước khi cho phép xuất bản artifact.**
+
+Action versions và liên kết tài liệu được rà lại ngày **2026-11-30**. Ví dụ dùng major tag cho dễ đọc; khi áp dụng vào repository thật, kiểm tra release/chính sách hiện hành và pin full commit SHA đã xác minh nếu yêu cầu bảo mật của dự án cần.
+
+Đã xem video Git Flow/GitHub Actions và muốn học phần còn thiếu cho Java backend? Đọc [README học bù kiến thức còn thiếu](README_HOC_BO_SUNG_KIEN_THUC_CON_THIEU.md) trước Lesson 02–04.
 
 | Lesson | Học gì | Đề | Bài giải và rubric |
 |---|---|---|---|

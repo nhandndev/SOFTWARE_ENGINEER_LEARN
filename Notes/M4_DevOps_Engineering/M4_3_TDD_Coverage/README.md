@@ -2,7 +2,13 @@
 
 > Bộ bài soạn sẵn. Không đổi trạng thái học, không tự cho pass M1-6/M4-3, không sửa POM hoặc code shopcore thay bạn.
 
+**Cách học hiện tại:** tập trung hiểu test đang chứng minh gì và coverage gate có thật sự chặn build không. Có thể trace hoặc đọc ví dụ thay vì tự làm project; làm đề tư duy để xác nhận phần kiến thức. Bản đồ cả chặng: [Học M4 theo tư duy](../HOC_M4_THEO_TU_DUY.md).
+
 **Mục tiêu không phải thuộc code test. Mục tiêu là biết một phép kiểm có thật sự phát hiện rule bị viết sai hay không, và build có thật sự chặn lỗi không.**
+
+**Bản học lại ngày 2026-12-01.** Bốn bài cùng theo một ticket của shopcore. Từ 500.000đ, đơn hàng được miễn phí giao hàng. Lesson 01 bắt lỗi ngay ở ngưỡng, Lesson 02 lần theo giá và số lượng qua Service, Lesson 03 đọc phần code suite đã chạy và Lesson 04 đọc log khi CI chặn bản thay đổi.
+
+Mỗi lesson mở bằng một tình huống có dữ kiện cụ thể. Hãy tự dự đoán kết quả trước khi mở ví dụ Java, POM hoặc YAML bên dưới. Đề và rubric trong bảng dùng cùng contract, nên bạn có thể trả lời bằng lời hoặc pseudocode.
 
 | Lesson | Nội dung | Đề | Bài giải và rubric |
 |---|---|---|---|
@@ -25,6 +31,7 @@ M1-6 Testing đang hoãn: Lesson01 nhắc lại JUnit/AAA đủ để bắt đ�
 - DTO dùng class, tiền dùng BigDecimal. Không tạo project capstone khác; fixture tạm dùng kiểm chất lượng tài liệu không phải bài giao cho bạn.
 - Gate mẫu chọn **LINE COVEREDRATIO ≥0.70 trên BUNDLE một Maven module**, gồm production classes trong module, không âm thầm chỉ đo class đẹp nhất. Branch coverage được đọc thêm; không bắt branch70 nếu chưa cấu hình.
 - Không thêm PIT/mutation testing bắt buộc, không multi-module aggregation, không ép viết hàng trăm test hoặc gọi AI/provider thật. Liên hệ AI: test logic deterministic và contract client; không dùng coverage Java để tuyên bố model thông minh/đúng.
+- Ví dụ JaCoCo giữ `0.8.13` vì đó là phiên bản fixture đã được kiểm chứng trong lượt QA trước; đây không phải khẳng định là bản mới nhất. Kiểm tra release tương thích trước khi đưa cấu hình vào project thật.
 
 ## Kết quả cần phân biệt
 

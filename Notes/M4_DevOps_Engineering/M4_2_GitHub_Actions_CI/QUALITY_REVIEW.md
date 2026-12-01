@@ -1,5 +1,12 @@
 # Kiểm chất lượng M4-2 · 2026-10-07
 
+## Rà soát độ mới · 2026-11-30
+
+- Cập nhật `actions/checkout@v6` lên `@v7` và `actions/upload-artifact@v6` lên `@v7` theo release chính thức hiện hành. Checkout v7 có bảo vệ mặc định cho một số trường hợp checkout code PR không tin cậy trong `pull_request_target`/`workflow_run`; bài vẫn yêu cầu thiết kế quyền an toàn và không chạy code fork trong workflow quyền cao.
+- Giữ `actions/setup-java@v6`, Docker Buildx v4, login v4 và build-push v7 sau khi đối chiếu repo/release chính thức. Đây là major tags dễ đọc trong bài, không phải pin bất biến.
+- Phạm vi bài, rubric và đề vẫn khớp roadmap; không thêm deploy AWS hay bắt thực hành publish để chứng minh phần hiểu tư duy.
+- Kiểm tra hiện tại: `git diff --check` sạch; rà các local Markdown link trong cả 4 lesson, không có link hỏng; tìm lại không còn ví dụ workflow dùng checkout/upload-artifact major cũ. `actionlint` không có sẵn trong môi trường lượt rà này nên không tuyên bố đã lint lại workflow sau đổi tag; lần kiểm lint cấu trúc trước đó được ghi riêng bên dưới.
+
 ## Bám roadmap và cách học
 
 Bốn lesson cho 12h roadmap. Có on/jobs/steps, cache Maven, test trên PR, build/push GHCR và badge. Dạy thêm đúng mức để tránh hiểu sai: gate needs/if, filesystem runner, permissions, report, registry auth và required checks. Không mở rộng sang CD AWS, TDD/JaCoCo hay Kubernetes.
@@ -16,7 +23,7 @@ Bốn đề PHONG_VAN theo lesson, mỗi đề 8 tình huống × 5đ = 40đ, đ
 ## Kiểm chứng đã thực hiện
 
 - Đọc roadmap, tiến độ, prompt tạo đề, format M4-1 và POM/test/wrapper thật của shopcore; không suy diễn capstone đã có Dockerfile/JPA/tests đầy đủ.
-- Đối chiếu tài liệu official GitHub, Maven và Docker. Xác minh metadata/README các action majors được dùng: checkout v6, setup-java v6, upload-artifact v6, setup-buildx v4, login v4, build-push v7. Không gọi đây là pinned immutable versions hoặc cam kết luôn latest.
+- Đối chiếu tài liệu official GitHub, Maven và Docker. Bản rà ban đầu xác minh action majors khi đó; lần cập nhật 2026-11-30 dùng checkout v7, upload-artifact v7, setup-java v6, setup-buildx v4, login v4, build-push v7. Không gọi major tags là pinned immutable versions hoặc cam kết luôn latest.
 - Tải actionlint 1.7.7 từ release official vào thư mục tạm và kiểm SHA256 archive theo checksum của publisher trước khi chạy; không cài công cụ vào hệ thống.
 - Trích ba workflow đầy đủ từ lesson 1–3 vào thư mục tạm; **cả ba qua actionlint**. Không lint block step setup-java riêng lẻ như một workflow hoàn chỉnh.
 - Parse YAML bản đầy đủ và kiểm statically: verify working-directory shopcore; command verify không skip/continue-on-error; publish needs verify và chỉ push main; packages write chỉ job publish; context/file đúng layout.

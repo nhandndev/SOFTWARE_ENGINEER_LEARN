@@ -79,7 +79,7 @@ jobs:
         working-directory: shopcore
     steps:
       - name: Checkout source
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Setup Java
@@ -131,7 +131,7 @@ Nếu Maven fail nhưng bạn thêm `continue-on-error: true`, status có thể 
 - [GitHub: Workflows](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows): phân biệt workflow/job/step.
 - [Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax): vị trí file, on, defaults, needs.
 - [Events reference](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows): PR base/ref và fork behavior.
-- [Checkout action](https://github.com/actions/checkout/tree/v6): ref và credentials. [Setup Java](https://github.com/actions/setup-java/tree/v6): inputs Java.
+- [Checkout action](https://github.com/actions/checkout/tree/v7): ref, credentials và xử lý PR không tin cậy. [Setup Java](https://github.com/actions/setup-java/tree/v6): inputs Java.
 - Video tìm: `GitHub Actions workflow jobs steps runner pull request Java explained`. Đây là từ khóa, chưa xác minh video cụ thể; ưu tiên video mở logs của một run thất bại.
 
 [Làm đề lesson 1](../../../Exams/de-kiem-tra/M4-2-ci__2026-10-07__lesson1-lan1.md).

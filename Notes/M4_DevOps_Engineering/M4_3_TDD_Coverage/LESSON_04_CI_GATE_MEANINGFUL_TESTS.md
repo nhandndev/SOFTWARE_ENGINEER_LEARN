@@ -2,6 +2,24 @@
 
 > Mục tiêu: ghép coverage vào gate M4-2, kiểm cả đường thất bại, không biến upload artifact hoặc badge thành bằng chứng chất lượng.
 
+## Đọc log để biết CI đang chặn đúng lỗi nào
+
+Bạn vừa thêm rule phí vận chuyển. Trên PR, mọi assertion đều pass nhưng report của run ghi LINE **60%**, trong khi POM yêu cầu **70%**. JaCoCo `check` làm `clean verify` thất bại. GitHub có thể giữ report từ bước upload để bạn đọc. Job publish phải phụ thuộc vào kết quả verify của phiên bản mà nó sắp xuất bản.
+
+| Log giả định | Vì sao đỏ hoặc xanh | Nơi đọc tiếp |
+|---|---|---|
+| `expected: 0, actual: 30000` tại subtotal 500.000đ | Assertion bắt rule sai | Case biên và phép so sánh trong policy |
+| Tests pass, JaCoCo báo tỷ lệ 0.60 dưới 0.70 | Gate từ chối phạm vi thực thi hiện tại | Report theo class và rule nào chưa được test |
+| Tests pass, JaCoCo báo thiếu execution data | Plugin có thể bỏ qua check, Maven có thể exit 0 | JVM test có agent không và kiểm file sau clean build |
+| Verify pass, publish skipped trên PR | Verify chấp nhận, điều kiện event chỉ cho publish từ push main | Event/ref của run |
+| Report upload thành công sau verify fail | File chẩn đoán đã được lưu, job verify vẫn fail | Step fail đầu tiên và report của cùng run |
+
+**Kiểm ba đường riêng.** Cố tình làm sai phí ở biên để thấy assertion bắt lỗi. Chọn một lượt test có assertions đều pass nhưng coverage dưới 70% để thấy chính JaCoCo chặn. Dùng trường hợp thiếu dữ liệu trên lượt build sạch để xác nhận điều kiện kiểm file bắt được cấu hình agent/report có vấn đề. Mỗi đường cho một loại bằng chứng khác nhau.
+
+**Nhìn tên test và điều nó assert.** Một suite toàn `assertNotNull` có thể chạy nhiều dòng mà vẫn để lọt sai phí. Chọn assertion số tiền theo rule, dữ liệu test cố định, và kiểm test có thực sự được runner phát hiện. Với `*IT`, xem plugin nào chạy suite đó và bước `verify` có kiểm kết quả của Failsafe hay chưa.
+
+Khi xem YAML phía dưới, lần theo **Maven exit code → kiểm file → upload → kết quả job → điều kiện publish**. Như vậy bạn có thể xác định khâu hỏng từ log, kể cả khi cả run chỉ hiển thị một chấm đỏ.
+
 ## Tài liệu / video liên quan
 
 - [Maven Failsafe usage](https://maven.apache.org/surefire/maven-failsafe-plugin/usage.html): integration-test và verify cần bind khi dùng IT conventions.
@@ -51,7 +69,7 @@ jobs:
         working-directory: shopcore
         shell: bash
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-java@v6
@@ -67,7 +85,7 @@ jobs:
           test -s target/site/jacoco/jacoco.xml
       - name: Keep reports even on failure
         if: ${{ always() }}
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: test-coverage-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
@@ -80,7 +98,7 @@ jobs:
 
 Bash ở Actions chạy với fail-on-error: Maven fail thì step fail, không đi tiếp kiểm file rồi vô tình ghi đè exit status. Không thêm `|| true`/continue-on-error. `test -s` đòi file tồn tại và không rỗng. Trên output sạch, agent/report skip không data sẽ bị chặn. File có tồn tại **không thay** threshold check; hai kiểm bổ sung nhau.
 
-Root repo là chính shopcore? Bỏ working-directory, cache-dependency-path thành pom.xml, artifact paths thành target/... . `uses` paths tính từ workspace, không theo working-directory của run. Cache .m2 giúp tải dependency, không cache target/report và không bỏ verify khi cache hit. Actions major tags ở đây theo mẫu M4-2; production pin full SHA đã xác minh, không bịa SHA.
+Root repo là chính shopcore? Bỏ working-directory, cache-dependency-path thành pom.xml, artifact paths thành target/... . `uses` paths tính từ workspace, không theo working-directory của run. Cache .m2 giúp tải dependency, không cache target/report và không bỏ verify khi cache hit. Actions major tags ở đây theo mẫu M4-2 (`checkout@v7`, `setup-java@v6`, `upload-artifact@v7` tại lần rà 2026-12-01); production pin full SHA đã xác minh, không bịa SHA.
 
 ## 3. Unit tests và IT không tự chạy cùng chỉ vì gõ verify
 

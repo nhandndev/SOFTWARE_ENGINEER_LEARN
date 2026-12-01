@@ -9,17 +9,27 @@
 - [Spring Security Servlet Architecture](https://docs.spring.io/spring-security/reference/servlet/architecture.html): filter chain, lỗi Security trước Controller.
 - Video: tìm `Spring Boot MDC request ID OncePerRequestFilter finally`, `MDC ThreadLocal executor propagation`. Không cần học OpenTelemetry implementation.
 
-## 1. Vì sao có ID mà chưa cần tracing?
+## 1. Lần hai request đang xen log
 
-Hai người cùng gọi API. Console có log Service, Repository xen kẽ; timestamp gần nhau không cho biết dòng nào thuộc ai. Gắn cùng `requestId` vào các log của một lần xử lý sẽ nhóm chúng được.
+Giả sử request A tính phí cho Product 10, request B tính phí cho Product 20. Cả hai đi qua cùng use case. B có thể hoàn tất trước dù A bắt đầu trước:
 
 ```text
-requestId=A event=product_lookup productId=10
-requestId=B event=product_lookup productId=20
-requestId=A event=product_found productId=10
+requestId=A event=quote_started productId=10
+requestId=B event=quote_started productId=20
+requestId=B event=quote_completed productId=20
+requestId=A event=price_lookup_timeout productId=10
 ```
 
-RequestId chỉ để đối chiếu. Không dùng nó để cấp quyền, nhận diện người đăng nhập hoặc chống gọi trùng. Correlation ID có thể đại diện một tác vụ gồm nhiều request/retry; hệ thống phải thống nhất ý nghĩa, không tự coi mọi ID là duy nhất toàn cầu và đáng tin.
+Lọc `requestId=A` sẽ thấy đường đi của A dù log bị xen nhau. ID dùng để tra cứu. Quyền truy cập và danh tính người gọi do Security xác định.
+
+| Request dừng ở đâu? | Điều kiện để log tại đó có ID |
+|---|---|
+| Security trả 401 trước Controller | Filter gắn ID phải bao quanh phần xử lý Security cần ghi log |
+| Binding hoặc Service phát sinh lỗi trong MVC | Logger xử lý lỗi chạy khi MDC của request vẫn đang có hiệu lực |
+| Tác vụ chạy sau trên executor | Truyền context được chọn khi giao việc, đặt lại quanh tác vụ và dọn sau khi dùng |
+| Servlet container chạy ERROR dispatch | Kiểm chính sách dispatch và nơi gắn lại ID nếu cần log ở lượt dispatch đó |
+
+Hãy theo dõi ba thời điểm khi đọc code. **Trước chain**, filter quyết định lấy hay sinh ID theo policy và đặt vào MDC. **Trong chain**, các thành phần đồng bộ đọc context của thread. **Khi thoát chain**, `finally` dọn hoặc khôi phục giá trị trước đó, dù request thành công hay ném lỗi. [Logback MDC](https://logback.qos.ch/manual/mdc.html).
 
 ## 2. MDC thực chất là gì?
 
