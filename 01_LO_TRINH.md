@@ -853,7 +853,7 @@
 ---
 
 ## Module 4-4 · Logging & Hexagonal Skeleton
-**Trạng thái:** 🔵 Chưa bắt đầu
+**Trạng thái:** 🟢 Hoàn thành phần học theo xác nhận ngày 2026-12-07. Điểm kiểm tra và deliverable trong shopcore chưa được xác nhận.
 **Thời gian ước tính:** 14h (4 buổi x 3.5h)
 **Mục tiêu:** Structured JSON log + MDC requestId; tách package domain/application/infrastructure.
 

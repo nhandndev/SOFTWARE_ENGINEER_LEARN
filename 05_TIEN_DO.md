@@ -7,9 +7,10 @@
 
 ## Con trỏ hiện tại
 
-- Module đang học: `M3-1` · REST best practices (Lesson 01)
+- Module vừa hoàn thành: `M4-4` · Logging & Hexagonal (theo xác nhận của người học)
+- Module kế tiếp trong roadmap: `M5-1` · Redis & Caching (chưa bắt đầu)
 - Buổi trong tuần: 1 / 5
-- Ngày bắt đầu module: 2026-11-20
+- Ngày hoàn thành M4-4: 2026-12-07
 - Giờ học tuần này: 0h / 20h
 
 ---
@@ -71,7 +72,7 @@
 | M4-1 · Docker | 🟡 Đang học (Lab 01 Docker image/container lifecycle hoàn thành; chưa làm Dockerfile/Compose) | — | 2026-11-30 | Đã có đề + lesson |
 | M4-2 · GitHub Actions CI | 🔵 Chưa bắt đầu | — | — | Đã có đề + lesson |
 | M4-3 · TDD & Coverage | ⏸️ Tạm hoãn theo yêu cầu | — | — | Đã có đề + lesson |(=))))
-| M4-4 · Logging & Hexagonal | 🔵 Chưa bắt đầu | — | — | Đã có đề + lesson |
+| M4-4 · Logging & Hexagonal | 🟢 Hoàn thành phần học (người học xác nhận; đã đọc mini project riêng) | — | — | Đã có đề + lesson |
 | M5-1 · Redis | 🔵 Chưa bắt đầu | — | — | Đã có đề + lesson |
 | M5-2 · Kafka | 🔵 Chưa bắt đầu | — | — | Đã có đề + lesson |
 | M5-3 · Microservices | 🔵 Chưa bắt đầu | — | — | Đã có đề + lesson |
@@ -106,6 +107,8 @@
 ---
 
 ## Nhật ký học (mới nhất lên đầu)
+
+- 2026-12-07 · M4-4 · Người học xác nhận hoàn thành Logging & Hexagonal. Đã đọc luồng Product CRUD với PostgreSQL và checkout qua PaymentPort trong mini project riêng. Ghi 🟢 phần học theo xác nhận; chưa có điểm thi hoặc xác nhận deliverable Logging/MDC trong shopcore. M5-1 là mục kế tiếp trong roadmap.
 
 - 2026-12-01 · M4-3 → M4-4 · Người học chọn tạm hoãn TDD & Coverage để học Logging & Hexagonal.
 
