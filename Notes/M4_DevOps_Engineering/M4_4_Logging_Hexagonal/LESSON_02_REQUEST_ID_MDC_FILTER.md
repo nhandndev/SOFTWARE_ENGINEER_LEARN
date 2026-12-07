@@ -1,59 +1,53 @@
-# Lesson 02 · RequestId đi theo request bằng cách nào?
+# Lesson 02 · Theo requestId từ Filter đến log
 
-> Mục tiêu: thấy rõ nơi đặt, đọc và dọn MDC; không nhầm requestId với token, session hoặc distributed trace.
+> Học khoảng 30–45 phút. Bạn sẽ đọc được vòng đời của `requestId`, tìm nguyên nhân khi log mất ID và biết vì sao Tomcat dùng lại thread thì phải dọn MDC.
 
-## Tài liệu / video
+## 1. Hai người gọi API, log xen nhau
 
-- [Logback MDC](https://logback.qos.ch/manual/mdc.html): context theo thread và cleanup.
-- [OncePerRequestFilter API](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/filter/OncePerRequestFilter.html): REQUEST/ASYNC/ERROR dispatch.
-- [Spring Security Servlet Architecture](https://docs.spring.io/spring-security/reference/servlet/architecture.html): filter chain, lỗi Security trước Controller.
-- Video: tìm `Spring Boot MDC request ID OncePerRequestFilter finally`, `MDC ThreadLocal executor propagation`. Không cần học OpenTelemetry implementation.
-
-## 1. Lần hai request đang xen log
-
-Giả sử request A tính phí cho Product 10, request B tính phí cho Product 20. Cả hai đi qua cùng use case. B có thể hoàn tất trước dù A bắt đầu trước:
+Ở Lesson 01, một request báo phí trả 500 vì đọc giá timeout. Giờ có hai request cùng chạy. Nhìn timestamp thôi sẽ khó biết dòng nào đi chung với lỗi nào.
 
 ```text
-requestId=A event=quote_started productId=10
-requestId=B event=quote_started productId=20
-requestId=B event=quote_completed productId=20
-requestId=A event=price_lookup_timeout productId=10
+10:12:30.010 INFO  requestId=A event=quote_started productId=10
+10:12:30.011 INFO  requestId=B event=quote_started productId=20
+10:12:30.013 INFO  requestId=B event=quote_completed
+10:12:30.020 ERROR requestId=A event=price_lookup_timeout
 ```
 
-Lọc `requestId=A` sẽ thấy đường đi của A dù log bị xen nhau. ID dùng để tra cứu. Quyền truy cập và danh tính người gọi do Security xác định.
+Nếu Postman nhận `X-Request-ID: A`, bạn tìm `requestId=A` để lần từ lúc bắt đầu đến timeout. Cùng một ID có thể xuất hiện ở header và log vì ứng dụng chủ động dùng nó ở cả hai nơi.
 
-| Request dừng ở đâu? | Điều kiện để log tại đó có ID |
-|---|---|
-| Security trả 401 trước Controller | Filter gắn ID phải bao quanh phần xử lý Security cần ghi log |
-| Binding hoặc Service phát sinh lỗi trong MVC | Logger xử lý lỗi chạy khi MDC của request vẫn đang có hiệu lực |
-| Tác vụ chạy sau trên executor | Truyền context được chọn khi giao việc, đặt lại quanh tác vụ và dọn sau khi dùng |
-| Servlet container chạy ERROR dispatch | Kiểm chính sách dispatch và nơi gắn lại ID nếu cần log ở lượt dispatch đó |
+| Thứ | Nằm ở đâu | Dùng làm gì |
+|---|---|---|
+| `X-Request-ID` | HTTP header | Trao mã đối chiếu với người gọi |
+| `requestId` | Một key trong MDC | Đính mã vào event do thread hiện tại ghi |
+| `%X{requestId}` | Pattern của Logback cho text log | Lấy key từ log event và in ra console |
 
-Hãy theo dõi ba thời điểm khi đọc code. **Trước chain**, filter quyết định lấy hay sinh ID theo policy và đặt vào MDC. **Trong chain**, các thành phần đồng bộ đọc context của thread. **Khi thoát chain**, `finally` dọn hoặc khôi phục giá trị trước đó, dù request thành công hay ném lỗi. [Logback MDC](https://logback.qos.ch/manual/mdc.html).
+**MDC** là nơi gắn một số cặp key/value ngắn cho ngữ cảnh ghi log theo thread. Sau `MDC.put("requestId", "A")`, Controller, Service và Advice có thể ghi log cùng ID nếu chúng chạy đồng bộ trên thread đó. Để thấy ID trong text log, pattern cần in key tương ứng. [Logback MDC](https://logback.qos.ch/manual/mdc.html)
 
-## 2. MDC thực chất là gì?
-
-MDC là map context gắn với thread đang log, ví dụ `MDC.put("requestId", "A")`. Khi code sâu hơn trên **cùng thread** ghi log, backend logging có thể lấy map này. Bạn không phải thêm tham số requestId vào mọi Service method.
-
-Nhưng Tomcat tái sử dụng thread. Nếu requestA kết thúc mà không dọn, requestB có thể bị gắn nhầm A. Đây là lỗi sai dấu vết và có thể gây lộ liên hệ giữa request.
+## 2. Filter giữ ID trong phạm vi chain
 
 ```mermaid
 sequenceDiagram
+    participant C as Client
     participant F as RequestIdFilter
-    participant M as MDC của thread
-    participant C as Chain/MVC/Service
-    F->>M: Lưu giá trị cũ, đặt requestId=A
-    F->>C: chain.doFilter
-    C->>M: Logger đọc context khi ghi event
-    C-->>F: Return hoặc throw
-    F->>M: finally khôi phục giá trị cũ hoặc remove key
+    participant S as Security và MVC
+    participant L as Logback
+    C->>F: Gửi request
+    F->>F: Chọn ID và đặt vào MDC
+    F->>F: Đặt X-Request-ID trên response
+    F->>S: chain.doFilter
+    S->>L: Ghi log khi MDC vẫn có ID
+    S-->>F: Trả về hoặc ném lỗi
+    F->>F: finally dọn hoặc khôi phục ID cũ
+    F-->>C: Kết thúc lần xử lý
 ```
 
-Mũi tên xuống chain không phải gọi thẳng Controller: còn Security, DispatcherServlet, binding và Advice như các module trước. `finally` chạy cả khi chain ném exception; nó dọn context, **không có nghĩa đã xử lý lỗi**.
+Đọc sơ đồ qua ba thời điểm. **Trước chain**, filter chọn ID, lưu giá trị MDC cũ rồi đặt giá trị mới. **Trong chain**, component xử lý request ghi log và Logback đọc context khi tạo event. **Khi thoát chain**, `finally` chạy cả lúc thành công lẫn khi có exception.
 
-## 3. Filter mẫu cho xử lý synchronous
+Giả sử thread T1 chạy request A rồi được trả về pool. Nếu A ném lỗi và cleanup chỉ nằm sau `chain.doFilter`, Java bỏ qua đoạn cleanup. Lần sau code trên T1 có thể đọc nhầm ID A. Dùng `finally` và dọn đúng key. Nếu scope bên ngoài đã có giá trị `requestId`, khôi phục giá trị đó. Các key khác của thành phần khác có thể tiếp tục tồn tại.
 
-Mẫu nhận đúng một header ID có ký tự/độ dài hợp lệ; không có hoặc sai thì sinh UUID. Đây là chính sách minh họa: production public ingress có thể luôn sinh server ID hoặc chỉ nhận ID từ proxy tin cậy. ID do client gửi dù hợp lệ vẫn không đáng tin cho audit/auth. Không log raw header bị từ chối.
+## 3. Đọc Filter mẫu
+
+Chính sách của ví dụ: nhận ID từ client nếu có **đúng một giá trị**, gồm 1–64 ký tự chữ ASCII, số, gạch ngang hoặc gạch dưới. Thiếu, không hợp lệ hoặc có nhiều giá trị thì sinh UUID mới. Bên public có thể chọn luôn sinh ID phía server hoặc chỉ dùng ID được cấp bởi proxy tin cậy. Client có thể cố ý tái sử dụng ID hợp lệ nên quyền truy cập và danh tính vẫn lấy từ cơ chế xác thực.
 
 <!-- verify: com/shopcore/logging/RequestIdFilter.java -->
 ```java
@@ -103,15 +97,11 @@ public class RequestIdFilter extends OncePerRequestFilter {
 }
 ```
 
-Đọc theo thứ tự:
+- `resolveId` chọn ID sạch để dùng trong log và response header. Bỏ giá trị bị từ chối thay vì ghi lại nguyên văn.
+- `MDC.put` chạy trước chain. Nếu Advice xử lý lỗi MVC ngay trong chain, nó vẫn thấy ID.
+- `finally` quản lý vòng đời của MDC. Exception chưa được downstream xử lý vẫn có thể đi lên container.
 
-1. Giữ `previous` để không phá context của scope bao ngoài nếu có.
-2. Kiểm header; allowlist ASCII và giới hạn64 tránh nhận tùy ý chuỗi dài/xuống dòng.
-3. Đặt MDC trước khi chain chạy; header response cho client đối chiếu.
-4. Để downstream xử lý. Filter không catch business exception và tự biến mọi lỗi thành500.
-5. Dọn đúng key trong finally. Không `MDC.clear()` bừa làm mất các key do tracing/thành phần khác sở hữu.
-
-### Đăng ký đúng một lần
+### Đăng ký và xem thứ tự
 
 <!-- verify: com/shopcore/logging/RequestIdFilterConfiguration.java -->
 ```java
@@ -134,34 +124,28 @@ public class RequestIdFilterConfiguration {
 }
 ```
 
-Boot servlet mặc định đăng ký Spring Security sau mức này; nếu hệ thống đã chỉnh order thì kiểm lại chain thật. Mục tiêu là ID được đặt **trước Security** để log401/403 cũng có context. Không đồng thời thêm `@Component` lên filter hoặc `addFilterBefore` trong Security vì dễ đăng ký hai chỗ. Thứ tự filter khác thứ tự xử lý các Controller.
+Ví dụ đăng ký ở servlet chain một lần. Mục đích của order này là để Filter chạy trước Spring Security với cấu hình Boot servlet mặc định. Nếu dự án có cấu hình riêng, hãy kiểm tra thứ tự thực tế. Muốn thử bằng tay, gọi endpoint bảo vệ khi thiếu token rồi xem **log của nơi trả 401** có ID hay chưa.
 
-## 4. Lỗi bắt ở đâu và ID còn không?
+## 4. Mất ID thì kiểm ở đâu?
 
-| Nhánh synchronous bên trong chain | Nơi xử lý response thường gặp | MDC lúc handler ghi log |
-|---|---|---|
-| JSON lỗi, validation, AppException | MVC resolver/Advice phù hợp | Vẫn có vì filter chưa kết thúc |
-| Security từ chối401/403 | EntryPoint/AccessDeniedHandler | Có nếu filter đứng trước Security |
-| Filter downstream ném lỗi chưa xử lý | Container/error mechanism | Có trong stack đang được bọc; không hứa ở error redispatch |
+| Hiện tượng | Kiểm tiếp |
+|---|---|
+| Client có header nhưng log text thiếu ID | Kiểm tên key MDC và pattern `%X{requestId}`. Header và pattern là hai bước riêng |
+| 200 có ID, 401 thiếu ID | Kiểm filter có chạy trước Security và bao quanh điểm xử lý 401 không |
+| Advice ghi log 400/500 có ID, trang lỗi container thiếu ID | Kiểm thời điểm ghi. ERROR dispatch về sau có thể chạy sau cleanup hoặc trên thread khác |
+| Log trong Service có ID, log từ executor thiếu ID | Kiểm vùng chuyển thread. MDC của thread gọi không tự có ở worker |
+| Request sau đọc được ID cũ | Kiểm cleanup trong `finally` và cách khôi phục scope |
 
-`@RestControllerAdvice` không bao toàn bộ filter chain. `finally` cleanup xong mà container thực hiện ERROR dispatch khác thì sample này không bảo đảm ID còn đó. Header cũng có thể bị thay/reset ở cơ chế lỗi khác; kiểm integration thật trước khi hứa contract cho mọi lỗi.
+`OncePerRequestFilter` có quy tắc theo servlet dispatch. Mặc định filter mẫu bỏ qua ASYNC và ERROR dispatch, nên giới hạn bài là xử lý đồng bộ. Khi cần giữ ID cho dispatch sau, thiết kế nơi lưu ID theo request và gắn nó lại trong phạm vi dispatch phù hợp. Kiểm cả dispatcher types khi đăng ký. [OncePerRequestFilter API](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/filter/OncePerRequestFilter.html)
 
-## 5. Giới hạn quan trọng: async và dispatch
+Với executor, ý tưởng là chụp context cần thiết lúc giao việc, lưu context cũ của worker, cài bản chụp quanh task và khôi phục trong `finally`. Việc kéo dài MDC trên thread nhận HTTP không đưa ID sang worker. Distributed tracing còn dùng trace/span và truyền context giữa dịch vụ. Request ID ở đây chỉ phục vụ đối chiếu.
 
-Tên OncePerRequestFilter không nghĩa “chạy đúng một lần cho mọi cách xử lý request”. Default bỏ qua async/error dispatch; ví dụ chỉ nhắm request synchronous. Nếu dùng async phải thiết kế propagation/lifetime theo dispatch/thread; không chỉ bỏ cleanup để giữ ID.
+## 5. Tự trace trước khi sang JSON logging
 
-`CompletableFuture`, executor hay thread mới không tự nhận MDC của thread gọi. Cách tổng quát: chụp map ở lúc submit, trên worker lưu map cũ, cài map đã chụp, chạy task, finally khôi phục/remove. Có thể dùng TaskDecorator; vẫn cần kiểm tính tương thích với executor/cơ chế tracing đang dùng. Không truyền context giữa request không liên quan.
+Giả sử A gửi ID `demo_A` rồi gặp lỗi. B không gửi ID và đi qua cùng thread sau đó. Hãy kể ID nào xuất hiện trong log của A, MDC sau khi A thoát chain có gì và ID nào được dùng khi B bắt đầu. Thử đổi A thành request bị Security từ chối 401 và chỉ ra chỗ đặt Filter để vẫn thấy ID.
 
-Distributed tracing còn có trace/span, quan hệ cha-con và truyền context qua service. Một requestId trong MDC chưa cung cấp các thông tin ấy. Không giả tên `traceId` cho UUID rồi tuyên bố đã có tracing.
+## Tài liệu / video
 
-## 6. Tự kiểm bằng hai request
-
-- RequestA gửi `X-Request-ID: demo_A`: trong chain và response cùng ID.
-- Sau A, key biến mất nếu trước đó không có; key khác như `tenantMarker` giữ nguyên.
-- RequestB không gửi header: có ID mới, không dùng lại A.
-- Chain ném exception: finally vẫn dọn, exception vẫn đi lên.
-- Header quá dài hoặc trùng nhiều giá trị: UUID mới, không echo raw input.
-
-Đây là các phép kiểm ở mức filter giả lập; kiểm401/403/order hoặc ERROR dispatch phải dùng ứng dụng thật với Security/container phù hợp. Không lẫn “filter unit test đạt” với “mọi request production đều có ID”.
-
-[Làm đề Lesson02](../../../Exams/de-kiem-tra/M4-4-logging-hexagonal__2026-10-07__lesson2-lan1.md).
+- Đọc phần MDC theo thread và cleanup. [Logback MDC](https://logback.qos.ch/manual/mdc.html)
+- Video tiếng Anh, đoạn từ 14:21 bàn về việc dọn MDC. [Distributed Logging with MDC](https://www.youtube.com/watch?v=ySXZ60R_2_M&t=861s)
+- [Làm đề Lesson 02](../../../Exams/de-kiem-tra/M4-4-logging-hexagonal__2026-12-06__lesson2-lan2.md) · [Đáp án và rubric](../../../Exams/de-kiem-tra/M4-4-logging-hexagonal__2026-12-06__lesson2-lan2__DAPAN.md)

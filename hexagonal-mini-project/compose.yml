@@ -1,0 +1,21 @@
+name: hexagonal-mini-project
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: hexagonal_mini
+      POSTGRES_USER: hexagonal_lab
+      POSTGRES_PASSWORD: ${HEXAGONAL_LAB_DB_PASSWORD:-lab_only_change_me}
+    ports:
+      - "127.0.0.1:15434:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hexagonal_lab -d hexagonal_mini"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  postgres-data:

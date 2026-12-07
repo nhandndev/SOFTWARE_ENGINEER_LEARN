@@ -8,12 +8,14 @@ Bạn đã quen Controller → Service → Repository. Module này trả lời h
 
 | Lesson | Bài học | Đề | Bài giải, rubric |
 |---|---|---|---|
-| 01 | [SLF4J, Logback và log có ích](LESSON_01_LOG_LEVELS_SAFE_LOGGING.md) | [Đề 1](../../../Exams/de-kiem-tra/M4-4-logging-hexagonal__2026-10-07__lesson1-lan1.md) | [Giải 1](../../../Exams/de-kiem-tra/M4-4-logging-hexagonal__2026-10-07__lesson1-lan1__DAPAN.md) |
-| 02 | [RequestId và vòng đời MDC](LESSON_02_REQUEST_ID_MDC_FILTER.md) | [Đề 2](../../../Exams/de-kiem-tra/M4-4-logging-hexagonal__2026-10-07__lesson2-lan1.md) | [Giải 2](../../../Exams/de-kiem-tra/M4-4-logging-hexagonal__2026-10-07__lesson2-lan1__DAPAN.md) |
+| 01 | [SLF4J, Logback và log có ích](LESSON_01_LOG_LEVELS_SAFE_LOGGING.md) | [Đề 1](../../../Exams/de-kiem-tra/M4-4-logging-hexagonal__2026-12-06__lesson1-lan2.md) | [Giải 1](../../../Exams/de-kiem-tra/M4-4-logging-hexagonal__2026-12-06__lesson1-lan2__DAPAN.md) |
+| 02 | [RequestId và vòng đời MDC](LESSON_02_REQUEST_ID_MDC_FILTER.md) | [Đề 2](../../../Exams/de-kiem-tra/M4-4-logging-hexagonal__2026-12-06__lesson2-lan2.md) | [Giải 2](../../../Exams/de-kiem-tra/M4-4-logging-hexagonal__2026-12-06__lesson2-lan2__DAPAN.md) |
 | 03 | [Structured JSON và kiểm chứng log](LESSON_03_STRUCTURED_JSON_LOGGING.md) | [Đề 3](../../../Exams/de-kiem-tra/M4-4-logging-hexagonal__2026-10-07__lesson3-lan1.md) | [Giải 3](../../../Exams/de-kiem-tra/M4-4-logging-hexagonal__2026-10-07__lesson3-lan1__DAPAN.md) |
 | 04 | [Domain, application, infrastructure](LESSON_04_HEXAGONAL_PORTS_ADAPTERS.md) | [Đề 4](../../../Exams/de-kiem-tra/M4-4-logging-hexagonal__2026-10-07__lesson4-lan1.md) | [Giải 4](../../../Exams/de-kiem-tra/M4-4-logging-hexagonal__2026-10-07__lesson4-lan1__DAPAN.md) |
 
 ## Cách học
+
+Đang học Logging qua khóa web? Xem [bài học bù Hexagonal và các điểm Logging cần đối chiếu](README_HOC_BU_HEXAGONAL_VA_LOGGING.md).
 
 **Bản học lại ngày 2026-12-01.** Mở Lesson 01 trước, đọc tình huống timeout rồi lần theo các bước trong bảng. Bốn lesson dùng chung ví dụ báo phí giao hàng. Phần code Java và YAML đi sau phần giải thích để bạn có thể đối chiếu khi cần.
 

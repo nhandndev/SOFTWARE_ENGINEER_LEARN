@@ -2,6 +2,43 @@
 
 > Mục tiêu: chuyển hiểu biết3lớp thành hiểu biết ranh giới phụ thuộc. Chỉ skeleton một feature, không học DDD/C4 đầy đủ.
 
+## Đọc nhanh từ mô hình ba lớp
+
+Bạn đang viết một Service báo phí giao hàng. Để tính, nó cần đúng một thông tin là **đơn giá của Product**. Application đặt tên cho nhu cầu đó bằng hợp đồng `ProductPricePort.findPrice(id)`. Có thể cung cấp hợp đồng bằng một Map để chạy thử, rồi dùng JPA khi cần đọc PostgreSQL. Cách tính phí dùng cùng một hợp đồng ở cả hai lần chạy.
+
+| Trong mô hình bạn đã quen | Trong ví dụ Hexagonal |
+|---|---|
+| Controller nhận request | **Adapter vào**. Nhận query params, gọi thao tác báo phí, dựng HTTP response |
+| Service báo phí | **Use case** ở application. Điều phối đọc giá, nhân số lượng và gọi rule |
+| Quy tắc miễn phí từ 500.000đ | **Domain**. Nhận subtotal và trả phí |
+| Service cần đọc đơn giá | **Port ra**. Application định nghĩa `ProductPricePort` |
+| Code đọc giá trong Map hoặc JPA | **Adapter ra**. Triển khai port và trả giá theo hợp đồng |
+
+**Port vào** là thao tác mà ứng dụng cung cấp cho bên gọi, ví dụ `quote(productId, quantity)`. Bản mẫu biểu diễn nó bằng public method của `QuoteShipping`. Tách interface riêng là một lựa chọn khi có ích. **Port ra** là thao tác ứng dụng yêu cầu bên ngoài cung cấp, ví dụ `findPrice(productId)`. [Bài gốc của Alistair Cockburn](https://alistair.cockburn.us/hexagonal-architecture)
+
+```text
+Khi xử lý request
+Controller → QuoteShipping → ProductPricePort → JpaProductPriceAdapter
+                           → ShippingFeePolicy
+
+Khi đọc source
+QuoteShipping sử dụng ProductPricePort
+JpaProductPriceAdapter implements ProductPricePort
+```
+
+Lúc chạy, Spring đã đưa một object adapter vào constructor của `QuoteShipping`. Trong code, biến giữ object đó có kiểu `ProductPricePort`. Vì vậy Java gọi được phương thức của JPA adapter dù class use case chỉ biết interface. Đây là phần **Dependency Inversion** trong ví dụ.
+
+### Tự kể lại một lần chạy
+
+1. HTTP gọi báo phí cho Product 10, số lượng 2. Controller chuyển input cho use case.
+2. Use case gọi `findPrice(10)`. Adapter đọc giá 250.000đ và trả lại dưới dạng `BigDecimal`.
+3. Use case tính subtotal 500.000đ. Domain áp dụng rule và trả phí 0đ.
+4. Controller tạo response. Nếu Product thực sự không tồn tại, phía HTTP có thể chuyển lỗi nghiệp vụ thành 404. Nếu DB timeout, adapter cần giữ ý nghĩa lỗi kỹ thuật để HTTP xử lý đúng.
+
+**Bài tập miệng:** tuần sau thay JPA bằng một Pricing API. Nếu API đó cung cấp cùng dữ liệu và giữ được cùng hợp đồng về giá, bạn viết adapter gọi API và thay cấu hình inject. Chỗ kiểm đơn giá, rule miễn phí và luồng gọi use case vẫn dùng cách cũ. Nếu API trả số tiền bằng đơn vị khác, adapter cần chuyển về đơn vị mà port đã quy định.
+
+Hexagonal tập trung vào cách lõi giao tiếp với thiết bị, framework hay dịch vụ bên ngoài qua port và adapter. Clean Architecture mô tả các lớp như entity, use case và adapter, với quy tắc phụ thuộc hướng vào trong. Hai cách có thể dùng cùng nguyên tắc trong một ứng dụng. [Clean Architecture của Robert C. Martin](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
+
 ## Tài liệu / video
 
 - [Alistair Cockburn: Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture): bài gốc về bên trong/bên ngoài và thay adapter.
