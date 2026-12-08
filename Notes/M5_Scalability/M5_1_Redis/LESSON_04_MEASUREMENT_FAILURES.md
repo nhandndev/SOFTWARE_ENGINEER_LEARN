@@ -1,5 +1,7 @@
 # Lesson 04 · Cache có thật sự giúp không?
 
+> Có thể dùng [demo Spring Boot](THUC_HANH_SPRING_BOOT.md#4-từ-demo-sang-app-thật) để tự so bật/tắt cache trước khi đọc chi tiết bên dưới.
+
 > Mục tiêu: đo có đối chứng và hiểu cache lỗi; không lấy một request nhanh để chứng minh hệ thống scale tốt.
 
 ## Tài liệu / video

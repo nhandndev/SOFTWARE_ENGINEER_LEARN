@@ -1,5 +1,7 @@
 # Lesson 03 · Product đổi rồi, vì sao list vẫn cũ?
 
+> Xem giá thay đổi sau PUT ở [Lab Spring Boot](THUC_HANH_SPRING_BOOT.md#3-kịch-bản-chạy-chung-cho-cả-hai-lab). Phần dưới nối ví dụ đó với transaction PostgreSQL.
+
 > Mục tiêu: biết bỏ cache nào, lúc nào; hiểu TTL/eviction không tạo strong consistency giữa DB và Redis.
 
 ## Tài liệu / video

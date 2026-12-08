@@ -1,5 +1,7 @@
 # Lesson 01 · Redis đang giữ cái gì?
 
+> Muốn xem request chạy qua Redis trước? Mở [demo Spring Boot](THUC_HANH_SPRING_BOOT.md), rồi chọn [Redis Cloud](LAB_A_REDIS_CLOUD.md) hoặc [AWS ElastiCache](LAB_B_AWS_ELASTICACHE.md).
+
 > Mục tiêu: hiểu key/value, string/hash và TTL; đọc được lệnh Redis trước khi thêm annotation Spring.
 
 ## Tài liệu / video

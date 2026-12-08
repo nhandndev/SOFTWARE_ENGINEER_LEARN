@@ -1,8 +1,28 @@
 # M5-1 · Redis & Caching
 
-> Bộ bài chuẩn bị theo roadmap 16h/4buổi. Không tự ghi nhận đã học/đạt, không sửa source/POM shopcore hoặc tạo capstone mới.
+## Lý thuyết ngắn
 
-Bạn đã biết API list Product, paging và SQL/index. Redis không thay các phần đó. Module này dạy **khi nào có thể bỏ qua lần query DB lặp lại**, và **khi nào bản sao trong cache phải bị bỏ**.
+Đọc bốn bài theo thứ tự. Mỗi bài dùng cùng ví dụ danh sách Product và có một câu tự kiểm kèm giải thích ngắn.
+
+| Lesson | File | Nắm được gì |
+|---|---|---|
+| 01 | [Redis, key và TTL](LY_THUYET_01_REDIS_KEY_TTL.md) | Dữ liệu gốc, String/Hash và khi nào bản cache hết hạn |
+| 02 | [Cache-aside qua Spring Boot](LY_THUYET_02_CACHE_ASIDE_SPRING.md) | Hit/miss, proxy và key theo kết quả |
+| 03 | [Invalidation khi đổi giá](LY_THUYET_03_INVALIDATION.md) | Xóa đúng key sau khi DB commit |
+| 04 | [Đo hiệu quả và xử lý lỗi](LY_THUYET_04_DO_VA_XU_LY_LOI.md) | Đọc p95, hit rate, query count và hiểu timeout |
+
+## Thực hành và kiểm tra
+
+| Bước | Mở file | Kết quả cần thấy |
+|---|---|---|
+| 1 · Code Spring Boot dùng chung | [Spring Boot cache danh sách Product](THUC_HANH_SPRING_BOOT.md) | Hiểu key, String/Hash, TTL, proxy và luồng GET → GET → PUT → GET |
+| 2 · Lab A | [Spring Boot local + Redis Cloud](LAB_A_REDIS_CLOUD.md) | Kết nối từ máy bạn. Thấy cache hit, TTL và cache bị xóa khi đổi giá |
+| 3 · Lab B | [Spring Boot trên EC2 + AWS ElastiCache](LAB_B_AWS_ELASTICACHE.md) | Kết nối qua VPC, Security Group, TLS và AUTH. Lặp lại đúng kịch bản Lab A |
+| 4 · Tự kiểm | [Đề tư duy rộng](../../../Exams/de-kiem-tra/M5-1-redis__2026-12-07__thuc-hanh-lan1.md) · [Bài giải và rubric](../../../Exams/de-kiem-tra/M5-1-redis__2026-12-07__thuc-hanh-lan1__DAPAN.md) | 8 câu × 5đ, đạt từ 34/40 |
+
+Hai lab dùng nguồn Product giả trong RAM để bạn quan sát số lần đọc nguồn trước khi nối PostgreSQL. Code mẫu nằm trong bài Spring Boot và có lệnh trích ra thư mục tạm.
+
+## Bốn lesson tra cứu sâu
 
 | Lesson | Bài học | Đề | Bài giải / rubric |
 |---|---|---|---|
@@ -11,9 +31,9 @@ Bạn đã biết API list Product, paging và SQL/index. Redis không thay các
 | 03 | [Invalidation, commit và dữ liệu cũ](LESSON_03_INVALIDATION_CONSISTENCY.md) | [Đề 3](../../../Exams/de-kiem-tra/M5-1-redis__2026-10-07__lesson3-lan1.md) | [Giải 3](../../../Exams/de-kiem-tra/M5-1-redis__2026-10-07__lesson3-lan1__DAPAN.md) |
 | 04 | [Đo latency, cache lỗi và giới hạn](LESSON_04_MEASUREMENT_FAILURES.md) | [Đề 4](../../../Exams/de-kiem-tra/M5-1-redis__2026-10-07__lesson4-lan1.md) | [Giải 4](../../../Exams/de-kiem-tra/M5-1-redis__2026-10-07__lesson4-lan1__DAPAN.md) |
 
-## Cách học và thi
+## Đề luyện theo từng lesson
 
-Bốn buổi khoảng4h: học/trace một lesson, làm đề rồi đối chiếu bài giải. Mỗi đề **PHONG_VAN theo lesson**, 8tình huống×5đ=40đ, đạt từ34/40. Điểm quy đổi=điểm thô/40×100. Tổng32câu, không phải đề DAY_DU cuối module. Được dùng lời/pseudocode; gắt về logic/key/consistency, không ép thuộc import.
+Nếu muốn ôn riêng một mảng, dùng đề tương ứng trong bảng trên. Mỗi đề **PHONG_VAN theo lesson**, 8tình huống×5đ=40đ, đạt từ34/40. Điểm quy đổi=điểm thô/40×100. Tổng32câu, không phải đề DAY_DU cuối module. Được dùng lời/pseudocode; gắt về logic/key/consistency, không ép thuộc import.
 
 ## Bối cảnh thống nhất
 

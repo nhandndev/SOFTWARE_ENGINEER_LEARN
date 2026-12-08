@@ -1,5 +1,7 @@
 # Lesson 02 · Cache-aside và Spring Cache thực sự chạy thế nào?
 
+> Muốn xem request chạy qua Redis trước? Mở [demo Spring Boot](THUC_HANH_SPRING_BOOT.md), rồi chọn [Redis Cloud](LAB_A_REDIS_CLOUD.md) hoặc [AWS ElastiCache](LAB_B_AWS_ELASTICACHE.md).
+
 > Mục tiêu: theo dấu hit/miss qua proxy và thiết kế product-list key không trả nhầm trang/filter.
 
 ## Tài liệu / video
