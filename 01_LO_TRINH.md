@@ -751,7 +751,7 @@
 # Chặng 4 — DevOps & Engineering (58h / 3.5 tuần)
 
 ## Module 4-1 · Docker & docker-compose
-**Trạng thái:** 🟡 Đang học (Lab 01: image/container lifecycle hoàn thành; các mục còn lại chưa xác nhận)
+**Trạng thái:** 🟢 Hoàn thành phần học theo xác nhận của người học. Có ghi nhận Lab 01. Điểm kiểm tra và deliverable chưa được xác nhận.
 **Thời gian ước tính:** 16h (4 buổi x 4h)
 **Mục tiêu:** Chạy shopcore + PostgreSQL + Redis bằng một lệnh docker-compose.
 
@@ -785,7 +785,7 @@
 ---
 
 ## Module 4-2 · GitHub Actions CI
-**Trạng thái:** 🔵 Chưa bắt đầu
+**Trạng thái:** 🟢 Hoàn thành phần học theo xác nhận đã xem và làm theo. Điểm kiểm tra và deliverable chưa được xác nhận.
 **Thời gian ước tính:** 12h (4 buổi x 3h)
 **Mục tiêu:** Pipeline build → test → push image; badge CI trên README.
 
@@ -890,7 +890,7 @@
 # Chặng 5 — Scalability (64h / 3.5 tuần)
 
 ## Module 5-1 · Redis & Caching
-**Trạng thái:** 🔵 Chưa bắt đầu
+**Trạng thái:** 🟢 Hoàn thành phần học theo xác nhận ngày 2026-12-10. Điểm kiểm tra, kết quả hai lab cloud và deliverable chưa được xác nhận.
 **Thời gian ước tính:** 16h (4 buổi x 4h)
 **Mục tiêu:** Cache-aside product list với TTL + invalidation; đo latency trước–sau.
 

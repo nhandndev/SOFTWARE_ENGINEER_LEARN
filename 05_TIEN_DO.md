@@ -7,10 +7,10 @@
 
 ## Con trỏ hiện tại
 
-- Module vừa hoàn thành: `M4-4` · Logging & Hexagonal (theo xác nhận của người học)
-- Module kế tiếp trong roadmap: `M5-1` · Redis & Caching (chưa bắt đầu)
+- Module vừa hoàn thành: `M5-1` · Redis & Caching (theo xác nhận của người học)
+- Module kế tiếp trong roadmap: `M5-2` · Kafka (chưa bắt đầu)
 - Buổi trong tuần: 1 / 5
-- Ngày hoàn thành M4-4: 2026-12-07
+- Ngày xác nhận hoàn thành M5-1: 2026-12-10
 - Giờ học tuần này: 0h / 20h
 
 ---
@@ -69,11 +69,11 @@
 | M3-3 · JWT | 🔵 Chưa bắt đầu | — | — | Đã có đề + lesson |
 | M3-4 · OAuth2 / OIDC | 🔵 Chưa bắt đầu | — | — | Đã có đề + lesson |
 | M3-5 · OpenAPI & Client | 🟢 Đạt phần học (4/4 lesson; bài kiểm tra đã làm qua ChatGPT web theo xác nhận; điểm không lưu tại repo; deliverable chưa làm) | — (đã làm ngoài repo) | 2026-11-29 | Đã có đề + lesson |
-| M4-1 · Docker | 🟡 Đang học (Lab 01 Docker image/container lifecycle hoàn thành; chưa làm Dockerfile/Compose) | — | 2026-11-30 | Đã có đề + lesson |
-| M4-2 · GitHub Actions CI | 🔵 Chưa bắt đầu | — | — | Đã có đề + lesson |
+| M4-1 · Docker | 🟢 Hoàn thành phần học theo xác nhận; đã làm Lab 01 | — | — | Đã có đề + lesson |
+| M4-2 · GitHub Actions CI | 🟢 Hoàn thành phần học theo xác nhận đã xem và làm theo | — | — | Đã có đề + lesson |
 | M4-3 · TDD & Coverage | ⏸️ Tạm hoãn theo yêu cầu | — | — | Đã có đề + lesson |(=))))
 | M4-4 · Logging & Hexagonal | 🟢 Hoàn thành phần học (người học xác nhận; đã đọc mini project riêng) | — | — | Đã có đề + lesson |
-| M5-1 · Redis | 🔵 Chưa bắt đầu | — | — | Đã có đề + lesson |
+| M5-1 · Redis | 🟢 Hoàn thành phần học theo xác nhận; hai lab cloud chưa có kết quả ghi nhận | — | — | Đã có đề + lesson |
 | M5-2 · Kafka | 🔵 Chưa bắt đầu | — | — | Đã có đề + lesson |
 | M5-3 · Microservices | 🔵 Chưa bắt đầu | — | — | Đã có đề + lesson |
 | M5-4 · Actuator | 🔵 Chưa bắt đầu | — | — | Đã có đề + lesson |
@@ -107,6 +107,9 @@
 ---
 
 ## Nhật ký học (mới nhất lên đầu)
+
+- 2026-12-10 · M5-1 · Người học xác nhận hoàn thành Redis & Caching. Ghi nhận hoàn thành phần học. Kết quả lab Redis Cloud, lab AWS và điểm thi chưa được lưu. M5-2 Kafka là mục kế tiếp trong roadmap.
+- 2026-12-10 · M4-1 và M4-2 · Cập nhật theo xác nhận trước đó: người học báo hoàn thành Docker và đã xem, làm theo nội dung GitHub Actions CI rồi chuyển module. Ghi nhận hoàn thành phần học. Điểm thi và deliverable trong shopcore chưa xác nhận.
 
 - 2026-12-07 · M4-4 · Người học xác nhận hoàn thành Logging & Hexagonal. Đã đọc luồng Product CRUD với PostgreSQL và checkout qua PaymentPort trong mini project riêng. Ghi 🟢 phần học theo xác nhận; chưa có điểm thi hoặc xác nhận deliverable Logging/MDC trong shopcore. M5-1 là mục kế tiếp trong roadmap.
 
